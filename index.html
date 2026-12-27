@@ -10,8 +10,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Hanken Grotesk",Helvetica,Arial,sans-serif;overflow-x:clip}
-section,header,footer{padding:clamp(36px,5vw,72px) max(4vw,16px)}
-section>*,header>*,footer>*{max-width:1160px;margin-inline:auto}
+section,header,footer{padding:clamp(36px,5vw,72px) max(4vw,16px,calc(50vw - 580px))}
 h1{font-size:clamp(32px,4.6vw,52px);line-height:1.06;font-weight:500;margin-block:10px 16px;letter-spacing:-.015em;text-wrap:balance}
 h2{font-size:clamp(25px,3vw,34px);line-height:1.12;font-weight:500;margin-block:0 12px;letter-spacing:-.01em;text-wrap:balance}
 h3{font-size:17px;margin:0 0 8px;font-weight:700}
@@ -68,7 +67,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .hb .b{display:flex;align-items:center;gap:7px}.hb .hd{font-size:14px;color:var(--mute)}
 ul{margin:0;padding-left:20px;max-width:75ch}li{margin-bottom:8px}
 footer{border-top:1px solid var(--line)}
-nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);color:var(--ink);display:flex;gap:4px;align-items:center;padding:0 max(4vw,16px);overflow-x:auto;scrollbar-width:none}
+nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);color:var(--ink);display:flex;gap:4px;align-items:center;padding:0 max(4vw,16px,calc(50vw - 580px));overflow-x:auto;scrollbar-width:none}
 nav a{color:var(--mute);text-decoration:none;font-size:15px;padding:12px 10px;flex:none}nav a:hover,nav a:focus-visible{color:var(--ink);text-decoration:underline;text-underline-offset:5px}nav a:first-child{color:var(--ink);font-weight:700;margin-right:auto;padding-left:0}
 html{scroll-padding-top:56px}
 .top .name{color:var(--blue)}
@@ -78,17 +77,17 @@ header .seg{justify-content:center}header .say{text-align:center;margin-inline:a
 .plate{background:#fff;padding:14px;margin:36px 0 0}.plate img{min-width:640px}figcaption{margin-top:10px;font-size:15px}section>figcaption{max-width:1160px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:8px;font-size:15px;font-variant-numeric:tabular-nums;background:var(--bg)}th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--mute)}tr.grp td{text-align:left;font-weight:700;padding-top:18px}tr.me td{color:var(--ink)}tr.me td{background:var(--row)!important}td.b1{font-weight:700!important}td.b2{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:860px){.hide,.case,.m{grid-template-columns:minmax(0,1fr)}.m .ph{max-width:260px}.thumbs{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:600px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.use{grid-template-columns:minmax(0,1fr);gap:8px}td:first-child,th:first-child{position:sticky;left:0;background:var(--bg);white-space:normal;width:38vw;min-width:38vw}td,th{padding:7px 9px}.two{gap:10px}.card{padding:9px}.bar{--lw:1fr!important;grid-template-columns:minmax(0,1fr);gap:2px}.tr:before{top:1px;bottom:1px}.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.rb{grid-template-columns:96px minmax(0,1fr) minmax(0,1fr);font-size:13.5px}.hb{grid-template-columns:104px 40px minmax(0,1fr);font-size:13.5px;column-gap:8px}.row{grid-template-columns:1fr 1fr 1fr;padding:10px}.row.hd{display:none}.row .dots{grid-column:span 2}.say{min-height:6em}.slots div{height:32px}.chip img{width:44px;height:36px}}
+@media(max-width:600px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.use{grid-template-columns:minmax(0,1fr);gap:8px}td:first-child,th:first-child{position:sticky;left:0;background:var(--bg);white-space:normal;width:38vw;min-width:38vw}td,th{padding:7px 9px}.two{gap:10px}.card{padding:9px}.bar{--lw:1fr!important;grid-template-columns:minmax(0,1fr);gap:2px}.tr:before{top:1px;bottom:1px}.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.rb{grid-template-columns:96px minmax(0,1fr) minmax(0,1fr);font-size:13.5px}.hb{grid-template-columns:104px 40px minmax(0,1fr);font-size:13.5px;column-gap:8px}.row{grid-template-columns:1fr 1fr 1fr;padding:10px}.row.hd{display:none}.v[data-l]:before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--mute)}.row .dots{grid-column:span 2}.say{min-height:6em}.slots div{height:32px}.chip img{width:44px;height:36px}}
 header .box b{transform:translate(-2px,-100%)}.why{display:grid;gap:8px;margin-block:20px 40px}.why button{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:2px 12px;align-items:center;text-align:left;width:100%;padding:12px 14px;border:0;background:var(--warm);font-size:17px}.why button.yes{background:var(--cool)}.why button[aria-expanded]{color:var(--ink)}
 .why button[aria-expanded=true]{color:var(--ink)}.why .mk{font-size:28px;line-height:1;font-weight:700;text-align:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1);color:var(--rawink)}.why .yes .mk,.why .yes .vd{color:var(--blue)}.why .vd{color:var(--rawink);font-size:15px;font-weight:700}
-.why .an{grid-column:2/4;font-size:15.5px;line-height:1.45;color:var(--mute);display:none;max-width:78ch}.why .vd{visibility:hidden}.why [aria-expanded=true] .mk{transform:none}.why [aria-expanded=true] .an{display:block}.why [aria-expanded=true] .vd{visibility:visible}
+.why .an{grid-column:2/4;font-size:15.5px;line-height:1.45;color:var(--mute);display:none;max-width:78ch}.why .vd{display:none}.why .op{color:var(--mute);font-size:15px;text-decoration:underline;text-underline-offset:3px}.why [aria-expanded=true] .op{display:none}.why [aria-expanded=true] .mk{transform:none}.why [aria-expanded=true] .an{display:block}.why [aria-expanded=true] .vd{display:block}
 .five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:6px 0 20px}.five div{font-size:14px;line-height:1.25;color:var(--rawink)}.five img{aspect-ratio:4/3;object-fit:cover;border:4px solid var(--raw);margin-bottom:5px}.five .ok{color:var(--blue);font-weight:700}.five .ok img{border-color:var(--blue)}
 .fx{font:italic 18px/1.5 Georgia,"Times New Roman",serif;background:var(--bg);padding:10px 14px;margin:0 0 14px;max-width:none}.fx sub,.fx sup{font-size:.7em;line-height:0}.fx[hidden]{display:none}
 .src{columns:3 250px;max-width:none;margin-top:12px}.src li{margin-bottom:3px}footer a{color:inherit}summary{cursor:pointer;min-height:44px;display:list-item;padding-block:10px}nav a{border-bottom:3px solid transparent;border-top:3px solid transparent}nav a[aria-current]{color:var(--blue);font-weight:700;border-bottom-color:var(--blue)}nav a[aria-current]:hover{text-decoration:none}.nw{white-space:nowrap}.au{font-size:18px;margin:4px 0}.au sup,.top .s sup{font-size:.7em;line-height:0}.go{display:inline;min-height:0;padding:0;border:0;border-bottom:2px dotted var(--blue);background:none;color:var(--blue);font:inherit;font-weight:700}.go:hover{border-bottom-style:solid}.pur .go{color:var(--purink);border-color:var(--purink)}
-.pull{max-width:560px;margin:6px auto 0;text-align:center}.pull label{font-weight:700;display:block}.pull input{width:100%;height:44px;margin:0;accent-color:var(--blue);cursor:pointer}.pull div{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-top:-6px}
+.pull{max-width:560px;margin:22px auto 0;text-align:center}.pull label{font-weight:700;display:block}.pull input{width:100%;height:44px;margin:0;accent-color:var(--blue);cursor:pointer}.pull div{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-top:-6px}
 .drag .chip{transition-duration:.3s}.drag .tr i,.drag .tr span{transition-duration:.12s}
 .find{font-size:21px;line-height:1.25;font-weight:700;margin:22px 0 0;max-width:none}.off:after{content:attr(data-h);position:absolute;left:calc(var(--z) + 8px);top:2px;font-size:14px;color:var(--mute);white-space:nowrap}
-.use{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px;margin-top:20px}.use p{font-size:15.5px}
+header p{text-wrap:balance}section .say,section>p,figcaption{text-wrap:pretty}th[colspan]{text-align:center}.use{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px;margin-top:20px}.use p{font-size:15.5px}
 .tap{display:none}.step{display:flex;gap:8px;margin-top:14px}#pair,#hideImg{touch-action:pan-y}#hideImg{cursor:pointer}button{touch-action:manipulation}
 @media(max-width:600px){section,header,footer{padding-block:30px}.tap{display:block}
 nav{padding-inline:12px;gap:0}nav a{padding:13px 7px;font-size:14.5px}nav a:first-child{padding-right:8px}
@@ -98,18 +97,19 @@ nav{padding-inline:12px;gap:0}nav a{padding:13px 7px;font-size:14.5px}nav a:firs
 .say{font-size:16.5px;min-height:4.3em;margin-bottom:8px}header .say{min-height:4.3em}
 .card h3{font-size:15px;margin-bottom:6px;white-space:nowrap}.bar{margin-top:5px;font-size:14px}.tr{height:21px}.tr i{top:2px;bottom:3px}.tr span{top:0}
 .track{height:134px;margin-top:10px}.slots{top:48px}.chip.n{top:6px}.chip.c{top:86px}.chip img{width:50px;height:38px}
-.pur .two{grid-template-columns:minmax(0,1fr);gap:14px}.five{gap:5px}.five div{font-size:13px}.five img{aspect-ratio:1;border-width:3px}#t5Seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.why button{grid-template-columns:28px minmax(0,1fr);padding:11px 10px;font-size:16px}.why .vd{grid-column:2;display:none}.why [aria-expanded=true] .vd{display:block}.why .an{grid-column:2}.fx{font-size:16.5px}.hide{gap:4px}.case{gap:18px}
+.pur .two{grid-template-columns:minmax(0,1fr);gap:14px}.five{gap:5px}.five div{font-size:13px}.five img{aspect-ratio:1;border-width:3px}#t5Seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.why button{grid-template-columns:28px minmax(0,1fr) auto;padding:11px 10px;font-size:16px}.why .vd{grid-column:2}.why .an{grid-column:2}.fx{font-size:16.5px}.hide{gap:4px}.case{gap:18px}
 .thumbs{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px;scrollbar-width:none}.thumbs button{flex:0 0 27vw;scroll-snap-align:start}
-.m{gap:12px}.m .ph{max-width:150px}.rows{gap:6px}.sum{min-height:5.6em;font-size:16.5px}}
+.m{gap:12px}.m .ph{max-width:150px}.rows{gap:6px}.sum{min-height:0;font-size:16.5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<nav><a href="#top">RANA</a><a href="#hide">Evidence</a><a href="#examples">Examples</a><a href="#method">Method</a><a href="#results">Results</a><a href="#scope">Use it</a></nav>
+<nav><a href="#top">RANA</a><a href="#method">Method</a><a href="#why">Evidence</a><a href="#examples">Examples</a><a href="#results">Results</a><a href="#scope">Use it</a></nav>
 <header id="top">
 <div class="top"><p class="name">RANA</p><h1 class="full" style="font-weight:500;letter-spacing:0">Reading Activations Neglected by Answers for Conjunctive Image Retrieval</h1><div class="au"><span class="nw">Shao-Kai Liu<sup>1</sup></span> · <span class="nw">Yuan-Kang Lee<sup>2</sup></span> · <span class="nw">Chih-Chung Hsu<sup>1</sup></span></div>
 <div class="s"><span class="nw"><sup>1</sup> National Yang Ming Chiao Tung University</span> · <span class="nw"><sup>2</sup> MediaTek Inc.</span></div>
 <p class="claim">A frozen reranker has already computed evidence of whether each object is present, and its score does not read it. RANA reads it, with the reranker unchanged.</p>
 <p class="s" style="max-width:52em;margin:10px auto 0">A reranker is a vision–language model that scores how well each photo fits a query. Frozen means that we do not train it.</p></div>
 <p style="text-align:center;margin:0 auto;font-size:19px">Query: <b>a bowl, a carrot and a person</b></p>
+<p class="s" style="text-align:center;margin:4px auto 0">A complete match shows all three. A near miss lacks exactly one.</p>
 <div class="seg" id="heroSeg"></div>
 <p class="say" id="heroSay" aria-live="polite"></p>
 <div class="two">
@@ -117,14 +117,37 @@ nav{padding-inline:12px;gap:0}nav a{padding:13px 7px;font-size:14.5px}nav a:firs
 <div class="card"><h3>Complete match</h3><div class="ph" style="aspect-ratio:16/10"><img src="img/full.jpg" alt="Dinner table with a bowl, carrots and a person"><div class="box" style="left:11.6%;top:52%;width:26.3%;height:35%"><b>carrot</b></div></div><div id="hc"></div></div>
 </div>
 <div class="pull"><label for="amt">Drag to add the correction</label><input type="range" id="amt" min="0" max="20" step="1" value="0" aria-describedby="heroSay"><div><span>raw scores</span><span>full correction</span></div></div>
+<p style="text-align:center;font-weight:700;margin:18px auto -10px">Position in the ranking</p>
 <div class="track" aria-hidden="true"><div class="slots" id="slots"></div><div class="chip n" id="cn"><img src="img/near.jpg" alt=""></div><div class="chip c" id="cc"><img src="img/full.jpg" alt=""></div></div>
 <p class="s">Positions 1 to 10 among 90 judged candidates. Scores are yes minus no logits for “carrot” on Qwen3-VL-Reranker-2B. A selected example from the development queries. RANA always adds the full correction; the steps between are for illustration.</p>
 </header>
 <section style="padding-block:clamp(28px,3.4vw,48px)"><div class="nums">
-<div><b>56% / 64%</b><strong>of errors repaired</strong><span class="s">CORE / Qwen, on the object that the near miss lacks</span></div>
-<div><b>+11.3 / +7.2</b><strong>mAP@10 at equal compute</strong><span class="s">over reranking four times the candidates</span></div>
-<div><b>6,145</b><strong>fitted parameters</strong><span class="s">one linear head for all categories</span></div>
-<div><b>7</b><strong>backbones improved</strong><span class="s">each with its own head</span></div></div></section>
+<div><b>56% / 64%</b><strong>of errors repaired</strong><span class="s">on two rerankers, CORE / Qwen, when a near miss scores at least as high on the object it lacks</span></div>
+<div><b>+11.3 / +7.2</b><strong>mAP@10 at equal compute</strong><span class="s">CORE / Qwen, ranking quality in the first ten, over reranking four times the photos</span></div>
+<div><b>6,145</b><strong>fitted parameters</strong><span class="s">one linear head for all objects; the reranker stays frozen</span></div>
+<div><b>7</b><strong>rerankers improved</strong><span class="s">each with its own head</span></div></div></section>
+
+<section id="method" class="cool">
+<h2>One small linear head corrects each object’s score</h2>
+<p><span>RANA fits one linear head on labels of which objects are present. Step through it with the real scores of the two photos above.</span></p>
+<div class="seg" id="mImg"></div><div class="seg" id="mSeg"></div>
+<p class="say" id="mSay" aria-live="polite" style="margin-bottom:10px"></p>
+<button type="button" id="fxBtn" aria-expanded="false" style="margin-bottom:12px">Show formula</button><p class="fx" id="fx" hidden></p>
+<div class="m" style="padding:0"><div class="ph" style="aspect-ratio:4/3"><img id="mPh" src="img/full.jpg" alt=""></div><div><div class="rows" id="mRows"></div><p class="sum" id="mSum"></p></div></div>
+<p class="s tap" style="margin:22px 0 -26px">Swipe the figure sideways.</p>
+<figure class="plate scroll" tabindex="0" aria-label="Method figure"><img src="img/method.png" alt="Input pair, frozen reranker, answer-state correction and conjunctive ranking, from left to right"></figure>
+<figcaption><b>How RANA scores one image for a query.</b> From left to right: the frozen reranker is asked about one category per call. The head reads the answer states of three layers and corrects the raw object score. The lowest corrected score is weighted and added to the whole-query score and the retrieval-rank prior.</figcaption>
+</section>
+
+<section id="why">
+<h2>RANA repairs over half of the errors and breaks few correct pairs</h2>
+<p><span>An error is a pair where the near miss scores at least as high as the complete match on the object it lacks. The right bars show errors repaired. The left bars show equally close, correctly ordered pairs that a method breaks.</span></p>
+<div class="seg" id="repSeg"></div><p class="find" id="repFind" aria-live="polite" style="margin-block:0 10px"></p><div class="rb" id="rep"></div>
+<p class="s" style="margin-top:14px">Percent of pairs on the test queries of COCO-Conj, our benchmark of COCO queries that name two to four objects. The score-only MLP is fitted on the same labels but sees only the yes and no logits.</p>
+<h2 style="margin-top:56px">Could something else explain the repairs?</h2>
+<p><span>Open each explanation to see what it repairs.</span></p>
+<div class="why" id="whyList"></div>
+</section>
 
 <section class="pur" id="hide">
 <h2>Hide the carrot, and the correction drops</h2>
@@ -132,16 +155,6 @@ nav{padding-inline:12px;gap:0}nav a{padding:13px 7px;font-size:14.5px}nav a:firs
 <div class="hide"><div><div class="stack3" id="hideImg"><img src="img/full.jpg" alt="Full photo"><img src="img/mask-carrot.png" alt="Gray cover over the carrots"><img src="img/mask-other.png" alt="Gray cover over an equal area elsewhere"></div><p class="s tap" style="margin:6px 0 0">Tap the photo to switch.</p></div>
 <div><div class="seg" id="hideSeg"></div><div id="hideBars"></div><p class="say" id="hideSay" aria-live="polite" style="margin-top:20px"></p></div></div>
 <div class="two"><p><span class="fig">2.28 logits</span>CORE: how much more the correction falls when the object is hidden than when an equal area elsewhere is, on average over 239 images. About half of CORE’s correction remains.</p><p><span class="fig">4.52 logits</span>Qwen: the same comparison on the same images.</p></div>
-</section>
-
-<section id="why">
-<h2>Could something else explain the repairs?</h2>
-<p><span>An error here is a pair where the near miss scores at least as high as the complete match on the object it lacks. Open each explanation to see what it repairs.</span></p>
-<div class="why" id="whyList"></div>
-<h2>RANA repairs over half of these errors and breaks few correct pairs</h2>
-<p><span>The right bars show errors repaired. The left bars show equally close, correctly ordered pairs that a method breaks.</span></p>
-<p class="find" id="repFind" aria-live="polite"></p><div class="seg" id="repSeg"></div><div class="rb" id="rep"></div>
-<p class="s" style="margin-top:14px">COCO-Conj test, percent of pairs. The score-only MLP is fitted on the same labels but sees only the yes and no logits.</p>
 </section>
 
 <section id="examples" style="border-bottom:1px solid var(--line)">
@@ -163,19 +176,7 @@ nav{padding-inline:12px;gap:0}nav a{padding:13px 7px;font-size:14.5px}nav a:firs
 <p class="s">Selected development queries on Qwen where RANA moves a complete match to first place. Only judged candidates are ranked, and labels follow the COCO annotations. The results below give the average over all queries.</p>
 </section>
 
-<section id="method" class="cool">
-<h2>One small linear head corrects each object’s score</h2>
-<p><span>The head has 6,145 parameters and is shared by all categories. Step through it with the real scores of the two photos above.</span></p>
-<div class="seg" id="mImg"></div><div class="seg" id="mSeg"></div>
-<p class="say" id="mSay" aria-live="polite" style="margin-bottom:10px"></p>
-<button type="button" id="fxBtn" aria-expanded="false" style="margin-bottom:12px">Show formula</button><p class="fx" id="fx" hidden></p>
-<div class="m" style="padding:0"><div class="ph" style="aspect-ratio:4/3"><img id="mPh" src="img/full.jpg" alt=""></div><div><div class="rows" id="mRows"></div><p class="sum" id="mSum"></p></div></div>
-<p class="s tap" style="margin:22px 0 -26px">Swipe the figure sideways.</p>
-<figure class="plate scroll" tabindex="0" aria-label="Method figure"><img src="img/method.png" alt="Input pair, frozen reranker, answer-state correction and conjunctive ranking, from left to right"></figure>
-<figcaption><b>How RANA scores one image for a query.</b> From left to right: the frozen reranker is asked about one category per call. The head reads the answer states of three layers and corrects the raw object score. The lowest corrected score is weighted and added to the whole-query score and the retrieval-rank prior.</figcaption>
-</section>
-
-<section id="results">
+<section id="results" class="cool">
 <h2>Three call budgets, all above ranking with the raw scores</h2>
 <p><span>RANA asks one extra question per object. RANA-Distill imitates it in a single call per image, and RANA-Cascade applies the full method only to the top ten.</span></p>
 <div class="seg" id="rBb"></div><div class="seg" id="rDs"></div>
@@ -187,7 +188,7 @@ nav{padding-inline:12px;gap:0}nav a{padding:13px 7px;font-size:14.5px}nav a:firs
 <p class="s" style="margin-top:10px">Percent. Shading marks our methods. Bold and underlining mark the best and second-best value in each column.</p>
 </section>
 
-<section class="cool">
+<section>
 <h2>The gain holds on seven backbones</h2>
 <p><span>Gain in mAP@10 points over ranking with raw object scores, on COCO-Conj test. Each backbone has its own head; no backbone is changed.</span></p>
 <div class="hb" id="bbs"></div>
@@ -252,7 +253,7 @@ const W=[['Are the scores only badly calibrated?','Repairs 0%','Recalibration th
 ['Would any random change do as well?','Breaks as many as it repairs','On CORE and Qwen, noise of equal variance repairs 40.3% and 48.4% of errors, but breaks 39.9% and 48.8% of equally close, correct pairs.'],
 ['Does the head only recognize a typical scene?','Repairs remain','Where the co-occurring objects do not favor the complete match, RANA still repairs about 49% of errors and breaks at most 11% (development queries).'],
 ['Is the evidence in activations that the score does not read?','Repairs 56% and 64%','On CORE and Qwen, RANA repairs 56.4% and 63.6% and breaks 6.7% and 8.3%. Removing the part of the head that the score already reads keeps 99.9% of its repair decisions (development queries).']];
-$('whyList').innerHTML=W.map((w,k)=>`<button type="button" class="${k===4?'yes':''}" aria-expanded="${k===0||k===4}"><span class="mk" aria-hidden="true">${k===4?'✓':'✗'}</span><span>${w[0]}</span><span class="vd">${w[1]}</span><span class="an">${w[2]}</span></button>`).join('');
+$('whyList').innerHTML=W.map((w,k)=>`<button type="button" class="${k===4?'yes':''}" aria-expanded="${k===0||k===4}"><span class="mk" aria-hidden="true">${k===4?'✓':'✗'}</span><span>${w[0]}</span><span class="vd">${w[1]}</span><span class="op" aria-hidden="true">Open</span><span class="an">${w[2]}</span></button>`).join('');
 [...$('whyList').children].forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true'));
 
 // first five results: q objects, n complete matches in the five, k in all, r rows of [photo, missing objects]
@@ -294,7 +295,7 @@ const S=['Ask about one object at a time: “A photo that contains a carrot.” 
 const FX=['L<sub>c</sub> = ℓ<sub>yes</sub> − ℓ<sub>no</sub>','h<sub>xc</sub> = [ final layer ; layer 13 ; layer 20 ] ∈ ℝ<sup>6144</sup>','Δ<sub>c</sub> = u<sup>⊤</sup>h<sub>xc</sub> + b<sub>head</sub>, &nbsp; L′<sub>c</sub> = L<sub>c</sub> + Δ<sub>c</sub>','T = L<sub>0</sub> + λL<sub>R</sub> + w<sub>o</sub> · min<sub>c</sub> L′<sub>c</sub>, &nbsp; w<sub>o</sub> = 2'];
 $('fxBtn').onclick=e=>{const o=$('fx').hidden;$('fx').hidden=!o;e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'Hide formula':'Show formula'};
 const method=()=>{const m=M[mi];$('mPh').src=`img/${m.n}.jpg`;$('mSay').textContent=S[ms];$('fx').innerHTML=FX[ms];
- $('mRows').innerHTML='<div class="row hd"><div>Question</div><div>Activations</div><div>Raw</div><div>Correction</div><div>Corrected</div></div>'+m.rows.map((r,k)=>`<div class="row ${ms>=2?'lit':''} ${ms===3&&k===m.low?'low':''}"><div>Contains a ${r[0]}?</div><div class="dots ${ms<1?'dim':''}">${[0,1,2].map(a=>`<div>${[...Array(12)].map((_,z)=>`<i style="opacity:${(.25+.75*Math.abs(Math.sin((k+1)*(a+2)*(z+1.7)))).toFixed(2)}"></i>`).join('')}</div>`).join('')}</div><div class="v r">${sg(r[1])}</div><div class="v ${ms<2?'dim':''}">${sg(r[2])}</div><div class="v b ${ms<2?'dim':''}">${sg(r[3])}</div></div>`).join('');
+ $('mRows').innerHTML='<div class="row hd"><div>Question</div><div>Activations</div><div>Raw</div><div>Correction</div><div>Corrected</div></div>'+m.rows.map((r,k)=>`<div class="row ${ms>=2?'lit':''} ${ms===3&&k===m.low?'low':''}"><div>Contains a ${r[0]}?</div><div class="dots ${ms<1?'dim':''}">${[0,1,2].map(a=>`<div>${[...Array(12)].map((_,z)=>`<i style="opacity:${(.25+.75*Math.abs(Math.sin((k+1)*(a+2)*(z+1.7)))).toFixed(2)}"></i>`).join('')}</div>`).join('')}</div><div class="v r" data-l="Raw">${sg(r[1])}</div><div class="v ${ms<2?'dim':''}" data-l="Correction">${sg(r[2])}</div><div class="v b ${ms<2?'dim':''}" data-l="Corrected">${sg(r[3])}</div></div>`).join('');
  const lo=m.rows[m.low];$('mSum').innerHTML=ms===3?`Ranking score = 2 × lowest + other terms = 2 × ${sg(lo[3]).replace('+','')} ${m.rest<0?'−':'+'} ${Math.abs(m.rest).toFixed(2)} = <b>${m.T.toFixed(2)}</b><br><span class="s">The lowest is the ${lo[0]}. With raw scores the ranking score was ${sg(m.raw).replace('+','')}. Other terms: the whole-query score and the retrieval rank.</span>`:'<span class="s">The activation pattern is a drawing; the scores are real.</span>'};
 seg($('mImg'),['Complete match','Near miss'],k=>{mi=k;method()});
 seg($('mSeg'),['1. Ask','2. Read','3. Correct','4. Rank'],k=>{ms=k;method()},2);
