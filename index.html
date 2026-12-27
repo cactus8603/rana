@@ -197,12 +197,18 @@ const share=k=>{const g=G[k];amt.value=k;amt.setAttribute('aria-valuetext',Math.
 const hero=k=>{cancelAnimationFrame(sweep);top0.classList.remove('drag');if(k===1){const h=H[1];bn([.27,.49,null]);bc([-.14,7.18,null]);place(1,9);amt.value=0;$('heroSay').textContent=h[4]}else if(k===0||still)share(k?20:0);
  else{top0.classList.add('drag');const t0=performance.now();const f=t=>{const u=Math.min(1,(t-t0)/2600);share(Math.round(u*20));if(u<1)sweep=requestAnimationFrame(f)};sweep=requestAnimationFrame(f)}};
 const hgo=seg($('heroSeg'),['1. Raw','2. Read','3. Correct'],hero);
-const play=()=>{stop();hgo(0);timers=[setTimeout(()=>hgo(1),2600),setTimeout(()=>hgo(2),5600)]};
-$('heroSeg').addEventListener('click',()=>timers.forEach(clearTimeout));
-amt.oninput=()=>{stop();top0.classList.add('drag');const k=+amt.value;[...$('heroSeg').children].slice(0,3).forEach((b,j)=>b.setAttribute('aria-pressed',j===(k===0?0:2)));share(k)};
-const pb=document.createElement('button');pb.type='button';pb.id='replay';pb.textContent='Play';pb.onclick=e=>{e.stopPropagation();play()};$('heroSeg').append(pb);
-// start when the photos are on screen, so phones do not miss it
-if(still)hgo(2);else{const seen=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){seen.disconnect();play()}},{threshold:.6});seen.observe($('hn').parentElement)}
+// the opening loops while it is on screen; touching the controls holds it, Play resumes it
+let auto=!still,seen=false;
+const pb=document.createElement('button');pb.type='button';pb.id='replay';
+const mark=()=>{pb.textContent=auto?'Pause':'Play';$('heroSay').setAttribute('aria-live',auto?'off':'polite')};
+const cycle=()=>{stop();hgo(0);timers=[setTimeout(()=>hgo(1),2600),setTimeout(()=>hgo(2),5600),setTimeout(cycle,12500)]};
+const hold=()=>{timers.forEach(clearTimeout);timers=[];auto=false;mark()};
+$('heroSeg').addEventListener('click',hold);
+amt.oninput=()=>{stop();hold();top0.classList.add('drag');const k=+amt.value;[...$('heroSeg').children].slice(0,3).forEach((b,j)=>b.setAttribute('aria-pressed',j===(k===0?0:2)));share(k)};
+pb.onclick=e=>{e.stopPropagation();if(auto){stop();hold()}else{auto=true;mark();cycle()}};$('heroSeg').append(pb);mark();
+if(still)hgo(2);
+const shown=new Map(),io=new IntersectionObserver(es=>{es.forEach(e=>shown.set(e.target,e.isIntersecting));const v=[...shown.values()].some(Boolean);if(v===seen)return;seen=v;if(!auto)return;v?cycle():stop()},{threshold:.4});
+io.observe($('hn').parentElement.parentElement);io.observe($('slots').parentElement);
 const swipe=(el,f)=>{let x=null,y=0;el.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});el.addEventListener('touchend',e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;x=null;if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy))f(dx<0?1:-1)},{passive:true})};
 
 // hiding
