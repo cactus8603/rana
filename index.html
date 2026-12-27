@@ -261,10 +261,10 @@ seg($('mImg'),['Complete match','Near miss'],k=>{mi=k;method()});
 seg($('mSeg'),['1. Ask','2. Read','3. Correct','4. Rank'],k=>{ms=k;method()},2);
 
 // results: name, CORE, Qwen
-const V=[['Whole-query reranking',55.87,60.25],['Ranking with raw object scores',56.74,59.69],['Score-only MLP',59.75,60.98],['RANA',67.17,67.45]];
+const V=[['Ranking with raw object scores',56.74,59.69],['Score-only MLP',59.75,60.98],['Whole-query reranking',55.87,60.25],['RANA',67.17,67.45]];
 let bb=0;$('res').innerHTML='<div class="hd">Method</div><div class="hd">mAP@10</div>'+V.map(v=>{const m=v[0].startsWith('RANA');return `<div class="${m?'me':''}">${v[0]}</div><div class="b ${m?'me':''}"><i style="background:var(${m?'--blue':'--grey'})"></i><span></span></div>`}).join('');
 const res=()=>{const b=[...$('res').querySelectorAll('.b')];V.forEach((v,k)=>{const x=v[1+bb];b[k].children[0].style.width=x*1.05+'%';b[k].children[1].textContent=x.toFixed(2)});
-const c=1+bb;$('resFind').textContent=`RANA scores ${(V[3][c]-V[1][c]).toFixed(2)} points above the raw object scores and ${(V[3][c]-V[0][c]).toFixed(2)} above whole-query reranking.`;
+const c=1+bb;$('resFind').textContent=`RANA scores ${(V[3][c]-V[0][c]).toFixed(2)} points above the raw object scores and ${(V[3][c]-V[2][c]).toFixed(2)} above whole-query reranking.`;
  $('resNote').textContent='Test queries of COCO-Conj. mAP@10 measures ranking quality in the first ten. Whole-query reranking spends the compute on four times as many photos.'};
 seg($('rBb'),['CORE-Reranker-2B','Qwen3-VL-Reranker-2B'],k=>{bb=k;res()});
 
