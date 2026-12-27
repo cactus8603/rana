@@ -100,7 +100,7 @@ nav{padding-inline:12px;gap:0}nav a{padding:13px 7px;font-size:14.5px}nav a:firs
 .m{gap:12px}.m .ph{max-width:150px}.rows{gap:6px}.sum{min-height:0;font-size:16.5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<nav><a href="#top">RANA</a><a href="#method">Method</a><a href="#why">Evidence</a><a href="#examples">Examples</a><a href="#results">Results</a><a href="#scope">Use it</a></nav>
+<nav><a href="#top">RANA</a><a href="#method">Method</a><a href="#why">Evidence</a><a href="#examples">Examples</a><a href="#results">Results</a></nav>
 <header id="top">
 <div class="top"><p class="name">RANA</p><h1 class="full" style="font-weight:500;letter-spacing:0">Reading Activations Neglected by Answers for Conjunctive Image Retrieval</h1><div class="au"><span class="nw">Shao-Kai Liu<sup>1</sup></span> · <span class="nw">Yuan-Kang Lee<sup>2</sup></span> · <span class="nw">Chih-Chung Hsu<sup>1</sup></span></div>
 <div class="s"><span class="nw"><sup>1</sup> National Yang Ming Chiao Tung University</span> · <span class="nw"><sup>2</sup> MediaTek Inc.</span></div>
@@ -161,21 +161,13 @@ nav{padding-inline:12px;gap:0}nav a{padding:13px 7px;font-size:14.5px}nav a:firs
 </section>
 
 <section id="results" class="cool">
-<h2>Three call budgets, all above ranking with the raw scores</h2>
-<p><span>RANA asks one extra question per object. RANA-Distill imitates it in a single call per image, and RANA-Cascade applies the full method only to the top ten.</span></p>
+<h2>Reading the evidence improves the ranking</h2>
+<p><span>All four methods below use about the same compute and the same frozen reranker. RANA ranks best on both.</span></p>
 <div class="seg" id="rBb"></div>
-<p class="find" id="resFind" aria-live="polite" style="margin-bottom:18px"></p><div class="hb" id="res"></div>
+<p class="find" id="resFind" aria-live="polite" style="margin-bottom:18px"></p><div class="hb" id="res" style="grid-template-columns:clamp(118px,30vw,240px) minmax(0,1fr)"></div>
 <p class="s" id="resNote" style="margin-top:16px"></p>
-<div class="two" style="margin-top:36px"><div><h3>Against other rerankers</h3><p>At 100 calls, RANA-Distill matches or surpasses all eight off-the-shelf rerankers in our comparison.</p></div><div><h3>On other backbones</h3><p>RANA improves all seven backbones we tried, by 3.19 to 10.43 points in mAP@10.</p></div></div>
 </section>
 
-<section>
-<h2 id="scope">When to use it</h2>
-<div class="use"><div><h3>Use RANA</h3><p>When every named object must be present and you can read the model’s activations.</p></div>
-<div><h3>Use a cheaper version</h3><p>RANA-Distill needs one call per image. RANA-Cascade adds about 30 calls per query and stays within 2 points of RANA.</p></div>
-<div><h3>Fine-tune instead</h3><p>When you may change the reranker. LoRA scores higher with over two thousand times the parameters, and RANA recovers about 70% of its gain.</p></div>
-<div><h3>Expect less outside COCO</h3><p>Without refitting, the gain on ADE20K is 5.72 points on CORE and 2.87 on Qwen.</p></div></div>
-</section>
 <footer class="s"><p>Settings, full tables and further controls are in the paper.</p><p>Photos are from the COCO dataset. The gray covers are drawn over the unmodified photo. The three cropped photos are shared under their original license.</p><details><summary>Photo sources and licenses</summary><ul class="src"><li><a href="https://www.flickr.com/photo.gne?id=8125806013">COCO 7139</a>, <a href="http://creativecommons.org/licenses/by-nc-nd/2.0/">Attribution-NonCommercial-NoDerivs</a></li><li><a href="https://www.flickr.com/photo.gne?id=7928486818">COCO 17945</a>, <a href="http://creativecommons.org/licenses/by-nc/2.0/">Attribution-NonCommercial</a></li><li><a href="https://www.flickr.com/photo.gne?id=358499707">COCO 19926</a>, <a href="http://creativecommons.org/licenses/by-nd/2.0/">Attribution-NoDerivs</a></li><li><a href="https://www.flickr.com/photo.gne?id=5557615942">COCO 60828</a>, <a href="http://creativecommons.org/licenses/by-nc-nd/2.0/">Attribution-NonCommercial-NoDerivs</a></li><li><a href="https://www.flickr.com/photo.gne?id=8572743161">COCO 92904</a>, <a href="http://creativecommons.org/licenses/by-nc-sa/2.0/">Attribution-NonCommercial-ShareAlike</a></li><li><a href="https://www.flickr.com/photo.gne?id=7423124840">COCO 152914</a>, <a href="http://creativecommons.org/licenses/by-nc-sa/2.0/">Attribution-NonCommercial-ShareAlike</a></li><li><a href="https://www.flickr.com/photo.gne?id=5586675408">COCO 171262</a>, <a href="http://creativecommons.org/licenses/by-nc-nd/2.0/">Attribution-NonCommercial-NoDerivs</a></li><li><a href="https://www.flickr.com/photo.gne?id=3646362685">COCO 173532</a>, <a href="http://creativecommons.org/licenses/by-nc-nd/2.0/">Attribution-NonCommercial-NoDerivs</a></li><li><a href="https://www.flickr.com/photo.gne?id=2138741537">COCO 204225</a>, <a href="http://creativecommons.org/licenses/by-sa/2.0/">Attribution-ShareAlike</a></li><li><a href="https://www.flickr.com/photo.gne?id=440752801">COCO 240467</a>, <a href="http://creativecommons.org/licenses/by-nc-sa/2.0/">Attribution-NonCommercial-ShareAlike</a></li><li><a href="https://www.flickr.com/photo.gne?id=490244178">COCO 273276</a>, <a href="http://creativecommons.org/licenses/by-nc-sa/2.0/">Attribution-NonCommercial-ShareAlike</a></li><li><a href="https://www.flickr.com/photo.gne?id=7937903464">COCO 281701</a>, <a href="http://creativecommons.org/licenses/by-nc-nd/2.0/">Attribution-NonCommercial-NoDerivs</a></li><li><a href="https://www.flickr.com/photo.gne?id=3270283834">COCO 289158</a>, <a href="http://creativecommons.org/licenses/by-nc-sa/2.0/">Attribution-NonCommercial-ShareAlike</a></li><li><a href="https://www.flickr.com/photo.gne?id=5063557111">COCO 332940</a>, <a href="http://creativecommons.org/licenses/by-nc/2.0/">Attribution-NonCommercial</a></li><li><a href="https://www.flickr.com/photo.gne?id=5841931969">COCO 486807</a>, <a href="http://creativecommons.org/licenses/by-nc-sa/2.0/">Attribution-NonCommercial-ShareAlike</a></li><li><a href="https://www.flickr.com/photo.gne?id=5390369380">COCO 490044</a>, <a href="http://creativecommons.org/licenses/by-nc-nd/2.0/">Attribution-NonCommercial-NoDerivs</a></li><li><a href="https://www.flickr.com/photo.gne?id=7715552428">COCO 514295</a>, <a href="http://creativecommons.org/licenses/by-nc-nd/2.0/">Attribution-NonCommercial-NoDerivs</a></li><li><a href="https://www.flickr.com/photo.gne?id=7006564465">COCO 537379</a>, <a href="http://creativecommons.org/licenses/by-nc-sa/2.0/">Attribution-NonCommercial-ShareAlike</a></li><li><a href="https://www.flickr.com/photo.gne?id=4633345591">COCO 557174</a>, <a href="http://creativecommons.org/licenses/by-nc-nd/2.0/">Attribution-NonCommercial-NoDerivs</a></li><li><a href="https://www.flickr.com/photo.gne?id=7710809328">COCO 578594</a>, <a href="http://creativecommons.org/licenses/by-nd/2.0/">Attribution-NoDerivs</a></li></ul></details></footer>
 
 <script>
@@ -262,12 +254,12 @@ const method=()=>{const m=M[mi];$('mPh').src=`img/${m.n}.jpg`;$('mSay').textCont
 seg($('mImg'),['Complete match','Near miss'],k=>{mi=k;method()});
 seg($('mSeg'),['1. Ask','2. Read','3. Correct','4. Rank'],k=>{ms=k;method()},2);
 
-// results: name, calls, then CORE test, CORE val, Qwen test, Qwen val
-const V=[['Whole-query reranking','100',48.56,60.91,57.83,68.43],['Ranking with raw object scores','404.8',56.74,68.28,59.69,70.13],['Score-only MLP','404.8',59.75,69.86,60.98,70.72],['RANA-Distill','100',60.84,70.73,62.94,71.44],['RANA-Cascade(10)','130.5',65.92,74.78,66.66,74.33],['RANA','404.8',67.17,76.09,67.45,75.10]];
-let bb=0,ds=0;$('res').innerHTML='<div class="hd">Method</div><div class="hd">Calls</div><div class="hd">mAP@10</div>'+V.map(v=>{const m=v[0].startsWith('RANA');return `<div class="${m?'me':''}">${v[0]}</div><div>${v[1]}</div><div class="b ${m?'me':''}"><i style="background:var(${m?'--blue':'--grey'})"></i><span></span></div>`}).join('');
-const res=()=>{const b=[...$('res').querySelectorAll('.b')];V.forEach((v,k)=>{const x=v[2+2*bb+ds];b[k].children[0].style.width=x*1.05+'%';b[k].children[1].textContent=x.toFixed(2)});
- const c=2+2*bb+ds;$('resFind').textContent=`RANA scores ${(V[5][c]-V[1][c]).toFixed(2)} points above the raw object scores, and RANA-Distill ${(V[3][c]-V[0][c]).toFixed(2)} above whole-query reranking at equal calls.`;
- $('resNote').textContent='Test queries of COCO-Conj. Calls are the average number of reranker calls per query.'};
+// results: name, CORE, Qwen
+const V=[['Whole-query reranking',55.87,60.25],['Ranking with raw object scores',56.74,59.69],['Score-only MLP',59.75,60.98],['RANA',67.17,67.45]];
+let bb=0;$('res').innerHTML='<div class="hd">Method</div><div class="hd">mAP@10</div>'+V.map(v=>{const m=v[0].startsWith('RANA');return `<div class="${m?'me':''}">${v[0]}</div><div class="b ${m?'me':''}"><i style="background:var(${m?'--blue':'--grey'})"></i><span></span></div>`}).join('');
+const res=()=>{const b=[...$('res').querySelectorAll('.b')];V.forEach((v,k)=>{const x=v[1+bb];b[k].children[0].style.width=x*1.05+'%';b[k].children[1].textContent=x.toFixed(2)});
+const c=1+bb;$('resFind').textContent=`RANA scores ${(V[3][c]-V[1][c]).toFixed(2)} points above the raw object scores and ${(V[3][c]-V[0][c]).toFixed(2)} above whole-query reranking.`;
+ $('resNote').textContent='Test queries of COCO-Conj. mAP@10 measures ranking quality in the first ten. Whole-query reranking spends the compute on four times as many photos.'};
 seg($('rBb'),['CORE-Reranker-2B','Qwen3-VL-Reranker-2B'],k=>{bb=k;res()});
 
 // mark the section being read in the top bar, and keep its link in view on phones
